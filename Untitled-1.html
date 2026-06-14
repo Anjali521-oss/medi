@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Medicare</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+  background:#0f172a;
+  color:white;
+  text-align:center;
+  padding:15px;
+}
+
+/* SEARCH */
+.search{
+  text-align:center;
+  margin:10px;
+}
+
+.search input{
+  padding:10px;
+  width:55%;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+.search button{
+  padding:10px;
+  border:none;
+  background:#111827;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* CART */
+.cartbar{
+  text-align:center;
+  background:#f59e0b;
+  padding:10px;
+  font-weight:bold;
+}
+
+/* SLIDER WRAPPER (FULL SCREEN STYLE) */
+.slider{
+  width:340px;
+  height:480px;
+  margin:20px auto;
+  overflow:hidden;
+  border-radius:15px;
+  box-shadow:0 0 15px rgba(0,0,0,0.2);
+  background:white;
+}
+
+/* SLIDES */
+.slides{
+  display:flex;
+  flex-direction:column;
+  transition:transform 0.5s ease;
+}
+
+/* ONE PERFECT FULL SLIDE */
+.slide{
+  width:340px;
+  height:480px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  box-sizing:border-box;
+  padding:20px;
+}
+
+/* IMAGE */
+.slide img{
+  width:130px;
+  height:130px;
+  object-fit:contain;
+}
+
+/* PRICE */
+.price{
+  color:green;
+  font-size:18px;
+  font-weight:bold;
+}
+
+/* BUTTON */
+.add{
+  background:#16a34a;
+  color:white;
+  border:none;
+  padding:10px 15px;
+  border-radius:6px;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* NAV */
+.nav{
+  text-align:center;
+  margin:10px;
+}
+
+.nav button{
+  background:#111827;
+  color:white;
+  padding:10px;
+  border:none;
+  border-radius:6px;
+  margin:5px;
+}
+
+/* CART PAGE */
+.cartpage{
+  display:none;
+  width:340px;
+  margin:20px auto;
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.item{
+  display:flex;
+  justify-content:space-between;
+  padding:6px;
+  border-bottom:1px solid #ddd;
+}
+
+.remove{
+  background:red;
+  color:white;
+  border:none;
+  border-radius:4px;
+  padding:3px 6px;
+}
+
+/* FINAL */
+.final{
+  display:none;
+  text-align:center;
+  padding:50px;
+  font-size:20px;
+  color:#b91c1c;
+}
+
+footer{
+  text-align:center;
+  background:#0f172a;
+  color:white;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🏥 MEDICARE</h1>
+  <p>Medicine Delivery in 10 Minutes 🚚</p>
+</header>
+
+<!-- SEARCH -->
+<div class="search">
+  <input type="text" id="search">
+  <button onclick="searchMed()">Search</button>
+  <button onclick="resetSearch()">Reset</button>
+</div>
+
+<!-- CART -->
+<div class="cartbar">
+🛒 Cart Items: <span id="cartCount">0</span>
+</div>
+
+<!-- SLIDER -->
+<div class="slider">
+  <div class="slides" id="slides">
+
+    <div class="slide"><img src="https://cdn-icons-png.flaticon.com/512/4320/4320337.png"><h3>Paracetamol</h3><p>Fever</p><p class="price">₹25</p><button class="add" onclick="add('Paracetamol',25)">Add</button></div>
+
+    <div class="slide"><img src="https://cdn-icons-png.flaticon.com/512/2966/2966488.png"><h3>Cough Syrup</h3><p>Cough</p><p class="price">₹120</p><button class="add" onclick="add('Cough',120)">Add</button></div>
+
+    <div class="slide"><img src="https://cdn-icons-png.flaticon.com/512/2785/2785819.png"><h3>Cold Tablet</h3><p>Cold</p><p class="price">₹40</p><button class="add" onclick="add('Cold',40)">Add</button></div>
+
+    <div class="slide"><img src="https://cdn-icons-png.flaticon.com/512/822/822103.png"><h3>Antacid</h3><p>Acidity</p><p class="price">₹60</p><button class="add" onclick="add('Antacid',60)">Add</button></div>
+
+    <div class="slide"><img src="https://cdn-icons-png.flaticon.com/512/4320/4320331.png"><h3>ORS</h3><p>Dehydration</p><p class="price">₹20</p><button class="add" onclick="add('ORS',20)">Add</button></div>
+
+    <div class="slide"><img src="https://cdn-icons-png.flaticon.com/512/2785/2785816.png"><h3>Allergy</h3><p>Allergy</p><p class="price">₹80</p><button class="add" onclick="add('Allergy',80)">Add</button></div>
+
+    <div class="slide"><img src="https://cdn-icons-png.flaticon.com/512/616/616408.png"><h3>Antibiotic</h3><p>Infection</p><p class="price">₹150</p><button class="add" onclick="add('Antibiotic',150)">Add</button></div>
+
+    <div class="slide"><img src="https://cdn-icons-png.flaticon.com/512/4320/4320342.png"><h3>Vitamin C</h3><p>Immunity</p><p class="price">₹100</p><button class="add" onclick="add('Vitamin C',100)">Add</button></div>
+
+    <div class="slide"><img src="https://cdn-icons-png.flaticon.com/512/2966/2966487.png"><h3>Diabetes</h3><p>Sugar</p><p class="price">₹200</p><button class="add" onclick="add('Diabetes',200)">Add</button></div>
+
+    <div class="slide"><img src="https://cdn-icons-png.flaticon.com/512/4320/4320330.png"><h3>BP Tablet</h3><p>Blood Pressure</p><p class="price">₹180</p><button class="add" onclick="add('BP',180)">Add</button></div>
+
+    <div class="slide"><h2>💙 Get Well Soon 💙</h2></div>
+
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="prev()">⬆ Prev</button>
+  <button onclick="next()">⬇ Next</button>
+  <button onclick="showCart()">🛒 Cart</button>
+</div>
+
+<!-- CART PAGE -->
+<div class="cartpage" id="cartPage">
+  <h3>Your Cart</h3>
+  <div id="items"></div>
+  <h4>Total: ₹<span id="total">0</span></h4>
+  <button onclick="checkout()" style="width:100%;padding:10px;background:#0f172a;color:white;border:none;border-radius:6px;">Checkout</button>
+</div>
+
+<!-- FINAL -->
+<div class="final" id="final">
+  💙 Order Placed Successfully<br>
+  🚚 Delivery in 10 Minutes<br>
+  Get Well Soon 💙
+</div>
+
+<footer>© Medicare</footer>
+
+<script>
+let index=0;
+let cart=[];
+let total=0;
+
+const slides=document.getElementById("slides");
+const all=document.querySelectorAll(".slide");
+const cartCount=document.getElementById("cartCount");
+
+function show(){
+  slides.style.transform=`translateY(${-index*480}px)`;
+}
+
+function next(){
+  index++;
+  if(index>=all.length) index=0;
+  show();
+}
+
+function prev(){
+  index--;
+  if(index<0) index=all.length-1;
+  show();
+}
+
+function add(name,price){
+  cart.push({name,price});
+  total+=price;
+  cartCount.innerText=cart.length;
+}
+
+/* CART */
+function showCart(){
+  document.querySelector(".slider").style.display="none";
+  document.getElementById("cartPage").style.display="block";
+
+  let html="";
+  cart.forEach((c,i)=>{
+    html+=`<div class='item'>${c.name} - ₹${c.price} <button class='remove' onclick='removeItem(${i})'>X</button></div>`;
+  });
+
+  document.getElementById("items").innerHTML=html;
+  document.getElementById("total").innerText=total;
+}
+
+function removeItem(i){
+  total-=cart[i].price;
+  cart.splice(i,1);
+  cartCount.innerText=cart.length;
+  showCart();
+}
+
+/* SEARCH */
+function searchMed(){
+  let val=document.getElementById("search").value.toLowerCase();
+
+  all.forEach(s=>{
+    s.style.display=s.innerText.toLowerCase().includes(val)?"flex":"none";
+  });
+}
+
+function resetSearch(){
+  document.getElementById("search").value="";
+  all.forEach(s=>s.style.display="flex");
+}
+
+/* CHECKOUT */
+function checkout(){
+  document.getElementById("cartPage").style.display="none";
+  document.getElementById("final").style.display="block";
+  cart=[];
+  total=0;
+  cartCount.innerText=0;
+}
+</script>
+
+</body>
+</html>
